@@ -1,0 +1,786 @@
+time="2026-07-11T14:27:43Z" level=warning msg="/home/x/cyberwatch-ai/docker-compose.yml: the attribute `version` is obsolete, it will be ignored, please remove it to avoid potential confusion"
+ Image cyberwatch-ai-backend Building 
+ Image cyberwatch-ai-scheduler Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 973B done
+#1 DONE 0.0s
+
+#2 [scheduler internal] load build definition from Dockerfile
+#2 transferring dockerfile: 503B done
+#2 DONE 0.0s
+
+#3 [scheduler internal] load metadata for docker.io/library/python:3.13-slim
+#3 DONE 5.2s
+
+#4 [scheduler internal] load .dockerignore
+#4 transferring context: 2B done
+#4 DONE 0.0s
+
+#5 [scheduler 1/7] FROM docker.io/library/python:3.13-slim@sha256:eb43ff125d8d58d7449dcba7d336c23bcac412f526d861db493b9994d8010280
+#5 resolve docker.io/library/python:3.13-slim@sha256:eb43ff125d8d58d7449dcba7d336c23bcac412f526d861db493b9994d8010280 0.0s done
+#5 DONE 0.0s
+
+#6 [backend internal] load build context
+#6 transferring context: 1.06kB done
+#6 DONE 0.0s
+
+#7 [scheduler 2/7] WORKDIR /app
+#7 CACHED
+
+#8 [scheduler 3/7] RUN apt-get update && apt-get install -y --no-install-recommends     build-essential     libpq-dev     curl     && rm -rf /var/lib/apt/lists/*
+#8 CACHED
+
+#9 [backend 4/7] COPY requirements.txt .
+#9 CACHED
+
+#10 [backend 5/7] RUN pip install --no-cache-dir -r requirements.txt
+#10 4.925 Collecting fastapi==0.115.0 (from -r requirements.txt (line 1))
+#10 5.121   Downloading fastapi-0.115.0-py3-none-any.whl.metadata (27 kB)
+#10 5.414 Collecting uvicorn==0.30.6 (from uvicorn[standard]==0.30.6->-r requirements.txt (line 2))
+#10 5.457   Downloading uvicorn-0.30.6-py3-none-any.whl.metadata (6.6 kB)
+#10 6.321 Collecting sqlalchemy==2.0.35 (from -r requirements.txt (line 3))
+#10 6.347   Downloading SQLAlchemy-2.0.35-py3-none-any.whl.metadata (9.6 kB)
+#10 6.471 Collecting asyncpg==0.29.0 (from -r requirements.txt (line 4))
+#10 6.495   Downloading asyncpg-0.29.0.tar.gz (820 kB)
+#10 7.505      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 820.5/820.5 kB 943.6 kB/s  0:00:01
+#10 7.587   Installing build dependencies: started
+#10 18.92   Installing build dependencies: finished with status 'done'
+#10 18.92   Getting requirements to build wheel: started
+#10 19.70   Getting requirements to build wheel: finished with status 'done'
+#10 19.70   Preparing metadata (pyproject.toml): started
+#10 19.99   Preparing metadata (pyproject.toml): finished with status 'done'
+#10 24.31 Collecting psycopg2-binary==2.9.9 (from -r requirements.txt (line 5))
+#10 24.66   Downloading psycopg2-binary-2.9.9.tar.gz (384 kB)
+#10 35.20   Installing build dependencies: started
+#10 38.33   Installing build dependencies: finished with status 'done'
+#10 38.33   Getting requirements to build wheel: started
+#10 38.78   Getting requirements to build wheel: finished with status 'done'
+#10 38.78   Preparing metadata (pyproject.toml): started
+#10 39.12   Preparing metadata (pyproject.toml): finished with status 'done'
+#10 39.52 Collecting alembic==1.13.2 (from -r requirements.txt (line 6))
+#10 39.54   Downloading alembic-1.13.2-py3-none-any.whl.metadata (7.4 kB)
+#10 40.05 Collecting pydantic==2.9.2 (from -r requirements.txt (line 7))
+#10 40.10   Downloading pydantic-2.9.2-py3-none-any.whl.metadata (149 kB)
+#10 40.53 Collecting pydantic-settings==2.5.2 (from -r requirements.txt (line 8))
+#10 40.55   Downloading pydantic_settings-2.5.2-py3-none-any.whl.metadata (3.5 kB)
+#10 40.59 Collecting python-dotenv==1.0.1 (from -r requirements.txt (line 9))
+#10 40.61   Downloading python_dotenv-1.0.1-py3-none-any.whl.metadata (23 kB)
+#10 40.91 Collecting redis==5.0.8 (from -r requirements.txt (line 10))
+#10 40.93   Downloading redis-5.0.8-py3-none-any.whl.metadata (9.2 kB)
+#10 40.98 Collecting apscheduler==3.10.4 (from -r requirements.txt (line 11))
+#10 41.01   Downloading APScheduler-3.10.4-py3-none-any.whl.metadata (5.7 kB)
+#10 41.04 Collecting feedparser==6.0.11 (from -r requirements.txt (line 12))
+#10 41.06   Downloading feedparser-6.0.11-py3-none-any.whl.metadata (2.4 kB)
+#10 42.56 Collecting aiohttp==3.10.5 (from -r requirements.txt (line 13))
+#10 42.58   Downloading aiohttp-3.10.5-cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (7.5 kB)
+#10 42.63 Collecting beautifulsoup4==4.12.3 (from -r requirements.txt (line 14))
+#10 42.65   Downloading beautifulsoup4-4.12.3-py3-none-any.whl.metadata (3.8 kB)
+#10 43.16 Collecting lxml==5.3.0 (from -r requirements.txt (line 15))
+#10 43.19   Downloading lxml-5.3.0-cp313-cp313-manylinux_2_28_x86_64.whl.metadata (3.8 kB)
+#10 43.29 Collecting python-jose==3.3.0 (from python-jose[cryptography]==3.3.0->-r requirements.txt (line 16))
+#10 43.32   Downloading python_jose-3.3.0-py2.py3-none-any.whl.metadata (5.4 kB)
+#10 43.36 Collecting passlib==1.7.4 (from passlib[bcrypt]==1.7.4->-r requirements.txt (line 17))
+#10 43.39   Downloading passlib-1.7.4-py2.py3-none-any.whl.metadata (1.7 kB)
+#10 43.43 Collecting python-multipart==0.0.9 (from -r requirements.txt (line 18))
+#10 43.45   Downloading python_multipart-0.0.9-py3-none-any.whl.metadata (2.5 kB)
+#10 43.55 Collecting anthropic==0.34.2 (from -r requirements.txt (line 19))
+#10 43.57   Downloading anthropic-0.34.2-py3-none-any.whl.metadata (18 kB)
+#10 43.64 Collecting httpx==0.27.2 (from -r requirements.txt (line 20))
+#10 43.67   Downloading httpx-0.27.2-py3-none-any.whl.metadata (7.1 kB)
+#10 43.71 Collecting markdown2==2.5.0 (from -r requirements.txt (line 21))
+#10 43.74   Downloading markdown2-2.5.0-py2.py3-none-any.whl.metadata (2.2 kB)
+#10 43.97 Collecting weasyprint==62.3 (from -r requirements.txt (line 22))
+#10 44.00   Downloading weasyprint-62.3-py3-none-any.whl.metadata (3.7 kB)
+#10 44.03 Collecting slowapi==0.1.9 (from -r requirements.txt (line 23))
+#10 44.06   Downloading slowapi-0.1.9-py3-none-any.whl.metadata (3.0 kB)
+#10 44.12 Collecting starlette<0.39.0,>=0.37.2 (from fastapi==0.115.0->-r requirements.txt (line 1))
+#10 44.15   Downloading starlette-0.38.6-py3-none-any.whl.metadata (6.0 kB)
+#10 44.21 Collecting typing-extensions>=4.8.0 (from fastapi==0.115.0->-r requirements.txt (line 1))
+#10 44.23   Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+#10 44.27 Collecting annotated-types>=0.6.0 (from pydantic==2.9.2->-r requirements.txt (line 7))
+#10 44.30   Downloading annotated_types-0.7.0-py3-none-any.whl.metadata (15 kB)
+#10 45.97 Collecting pydantic-core==2.23.4 (from pydantic==2.9.2->-r requirements.txt (line 7))
+#10 46.00   Downloading pydantic_core-2.23.4-cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (6.6 kB)
+#10 46.04 Collecting click>=7.0 (from uvicorn==0.30.6->uvicorn[standard]==0.30.6->-r requirements.txt (line 2))
+#10 46.07   Downloading click-8.4.2-py3-none-any.whl.metadata (2.6 kB)
+#10 46.10 Collecting h11>=0.8 (from uvicorn==0.30.6->uvicorn[standard]==0.30.6->-r requirements.txt (line 2))
+#10 46.14   Downloading h11-0.16.0-py3-none-any.whl.metadata (8.3 kB)
+#10 46.18 Collecting Mako (from alembic==1.13.2->-r requirements.txt (line 6))
+#10 46.21   Downloading mako-1.3.12-py3-none-any.whl.metadata (2.9 kB)
+#10 46.24 Collecting six>=1.4.0 (from apscheduler==3.10.4->-r requirements.txt (line 11))
+#10 46.27   Downloading six-1.17.0-py2.py3-none-any.whl.metadata (1.7 kB)
+#10 46.36 Collecting pytz (from apscheduler==3.10.4->-r requirements.txt (line 11))
+#10 46.38   Downloading pytz-2026.2-py2.py3-none-any.whl.metadata (22 kB)
+#10 46.45 Collecting tzlocal!=3.*,>=2.0 (from apscheduler==3.10.4->-r requirements.txt (line 11))
+#10 46.48   Downloading tzlocal-5.4.4-py3-none-any.whl.metadata (7.7 kB)
+#10 46.52 Collecting sgmllib3k (from feedparser==6.0.11->-r requirements.txt (line 12))
+#10 46.54   Downloading sgmllib3k-1.0.0.tar.gz (5.8 kB)
+#10 46.55   Installing build dependencies: started
+#10 47.34   Installing build dependencies: finished with status 'done'
+#10 47.34   Getting requirements to build wheel: started
+#10 47.84   Getting requirements to build wheel: finished with status 'done'
+#10 47.84   Preparing metadata (pyproject.toml): started
+#10 48.04   Preparing metadata (pyproject.toml): finished with status 'done'
+#10 48.10 Collecting aiohappyeyeballs>=2.3.0 (from aiohttp==3.10.5->-r requirements.txt (line 13))
+#10 48.13   Downloading aiohappyeyeballs-2.7.1-py3-none-any.whl.metadata (5.9 kB)
+#10 48.16 Collecting aiosignal>=1.1.2 (from aiohttp==3.10.5->-r requirements.txt (line 13))
+#10 48.18   Downloading aiosignal-1.4.0-py3-none-any.whl.metadata (3.7 kB)
+#10 48.22 Collecting attrs>=17.3.0 (from aiohttp==3.10.5->-r requirements.txt (line 13))
+#10 48.24   Downloading attrs-26.1.0-py3-none-any.whl.metadata (8.8 kB)
+#10 48.44 Collecting frozenlist>=1.1.1 (from aiohttp==3.10.5->-r requirements.txt (line 13))
+#10 48.47   Downloading frozenlist-1.8.0-cp313-cp313-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (20 kB)
+#10 49.03 Collecting multidict<7.0,>=4.5 (from aiohttp==3.10.5->-r requirements.txt (line 13))
+#10 49.06   Downloading multidict-6.7.1-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (5.3 kB)
+#10 49.93 Collecting yarl<2.0,>=1.0 (from aiohttp==3.10.5->-r requirements.txt (line 13))
+#10 49.94   Downloading yarl-1.24.2-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (94 kB)
+#10 50.41 Collecting soupsieve>1.2 (from beautifulsoup4==4.12.3->-r requirements.txt (line 14))
+#10 50.44   Downloading soupsieve-2.8.4-py3-none-any.whl.metadata (4.6 kB)
+#10 50.50 Collecting ecdsa!=0.15 (from python-jose==3.3.0->python-jose[cryptography]==3.3.0->-r requirements.txt (line 16))
+#10 50.52   Downloading ecdsa-0.19.2-py2.py3-none-any.whl.metadata (29 kB)
+#10 50.67 Collecting rsa (from python-jose==3.3.0->python-jose[cryptography]==3.3.0->-r requirements.txt (line 16))
+#10 50.70   Downloading rsa-4.9.1-py3-none-any.whl.metadata (5.6 kB)
+#10 50.75 Collecting pyasn1 (from python-jose==3.3.0->python-jose[cryptography]==3.3.0->-r requirements.txt (line 16))
+#10 50.77   Downloading pyasn1-0.6.4-py3-none-any.whl.metadata (8.4 kB)
+#10 50.85 Collecting anyio<5,>=3.5.0 (from anthropic==0.34.2->-r requirements.txt (line 19))
+#10 50.88   Downloading anyio-4.14.1-py3-none-any.whl.metadata (4.6 kB)
+#10 51.08 Collecting distro<2,>=1.7.0 (from anthropic==0.34.2->-r requirements.txt (line 19))
+#10 51.10   Downloading distro-1.9.0-py3-none-any.whl.metadata (6.8 kB)
+#10 51.37 Collecting jiter<1,>=0.4.0 (from anthropic==0.34.2->-r requirements.txt (line 19))
+#10 51.39   Downloading jiter-0.16.0-cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (5.2 kB)
+#10 51.49 Collecting sniffio (from anthropic==0.34.2->-r requirements.txt (line 19))
+#10 51.51   Downloading sniffio-1.3.1-py3-none-any.whl.metadata (3.9 kB)
+#10 52.35 Collecting tokenizers>=0.13.0 (from anthropic==0.34.2->-r requirements.txt (line 19))
+#10 52.38   Downloading tokenizers-0.23.1-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (9.8 kB)
+#10 52.62 Collecting certifi (from httpx==0.27.2->-r requirements.txt (line 20))
+#10 52.64   Downloading certifi-2026.6.17-py3-none-any.whl.metadata (2.5 kB)
+#10 52.72 Collecting httpcore==1.* (from httpx==0.27.2->-r requirements.txt (line 20))
+#10 52.75   Downloading httpcore-1.0.9-py3-none-any.whl.metadata (21 kB)
+#10 53.40 Collecting idna (from httpx==0.27.2->-r requirements.txt (line 20))
+#10 53.42   Downloading idna-3.18-py3-none-any.whl.metadata (6.1 kB)
+#10 53.75 Collecting pydyf>=0.10.0 (from weasyprint==62.3->-r requirements.txt (line 22))
+#10 53.77   Downloading pydyf-0.12.1-py3-none-any.whl.metadata (2.5 kB)
+#10 54.22 Collecting cffi>=0.6 (from weasyprint==62.3->-r requirements.txt (line 22))
+#10 54.25   Downloading cffi-2.1.0-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (2.5 kB)
+#10 54.47 Collecting html5lib>=1.1 (from weasyprint==62.3->-r requirements.txt (line 22))
+#10 54.49   Downloading html5lib-1.1-py2.py3-none-any.whl.metadata (16 kB)
+#10 54.61 Collecting tinycss2>=1.3.0 (from weasyprint==62.3->-r requirements.txt (line 22))
+#10 54.63   Downloading tinycss2-1.5.1-py3-none-any.whl.metadata (3.0 kB)
+#10 54.97 Collecting cssselect2>=0.1 (from weasyprint==62.3->-r requirements.txt (line 22))
+#10 54.98   Downloading cssselect2-0.9.0-py3-none-any.whl.metadata (2.9 kB)
+#10 55.22 Collecting Pyphen>=0.9.1 (from weasyprint==62.3->-r requirements.txt (line 22))
+#10 55.25   Downloading pyphen-0.17.2-py3-none-any.whl.metadata (3.2 kB)
+#10 55.78 Collecting Pillow>=9.1.0 (from weasyprint==62.3->-r requirements.txt (line 22))
+#10 55.80   Downloading pillow-12.3.0-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (9.1 kB)
+#10 56.21 Collecting fonttools>=4.0.0 (from fonttools[woff]>=4.0.0->weasyprint==62.3->-r requirements.txt (line 22))
+#10 56.23   Downloading fonttools-4.63.0-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (118 kB)
+#10 56.55 Collecting limits>=2.3 (from slowapi==0.1.9->-r requirements.txt (line 23))
+#10 56.57   Downloading limits-5.8.0-py3-none-any.whl.metadata (10 kB)
+#10 56.67 Collecting bcrypt>=3.1.0 (from passlib[bcrypt]==1.7.4->-r requirements.txt (line 17))
+#10 56.70   Downloading bcrypt-5.0.0-cp39-abi3-manylinux_2_34_x86_64.whl.metadata (10 kB)
+#10 57.29 Collecting cryptography>=3.4.0 (from python-jose[cryptography]==3.3.0->-r requirements.txt (line 16))
+#10 57.31   Downloading cryptography-49.0.0-cp311-abi3-manylinux_2_34_x86_64.whl.metadata (4.3 kB)
+#10 57.41 Collecting httptools>=0.5.0 (from uvicorn[standard]==0.30.6->-r requirements.txt (line 2))
+#10 57.43   Downloading httptools-0.8.0-cp313-cp313-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (3.5 kB)
+#10 57.55 Collecting pyyaml>=5.1 (from uvicorn[standard]==0.30.6->-r requirements.txt (line 2))
+#10 57.57   Downloading pyyaml-6.0.3-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.4 kB)
+#10 57.69 Collecting uvloop!=0.15.0,!=0.15.1,>=0.14.0 (from uvicorn[standard]==0.30.6->-r requirements.txt (line 2))
+#10 57.71   Downloading uvloop-0.22.1-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (4.9 kB)
+#10 58.12 Collecting watchfiles>=0.13 (from uvicorn[standard]==0.30.6->-r requirements.txt (line 2))
+#10 58.15   Downloading watchfiles-1.2.0-cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (4.9 kB)
+#10 58.51 Collecting websockets>=10.4 (from uvicorn[standard]==0.30.6->-r requirements.txt (line 2))
+#10 58.56   Downloading websockets-16.1-cp313-cp313-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (6.8 kB)
+#10 58.77 Collecting propcache>=0.2.1 (from yarl<2.0,>=1.0->aiohttp==3.10.5->-r requirements.txt (line 13))
+#10 58.81   Downloading propcache-0.5.2-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (16 kB)
+#10 58.87 Collecting pycparser (from cffi>=0.6->weasyprint==62.3->-r requirements.txt (line 22))
+#10 58.90   Downloading pycparser-3.0-py3-none-any.whl.metadata (8.2 kB)
+#10 59.16 Collecting webencodings (from cssselect2>=0.1->weasyprint==62.3->-r requirements.txt (line 22))
+#10 59.19   Downloading webencodings-0.5.1-py2.py3-none-any.whl.metadata (2.1 kB)
+#10 59.48 Collecting brotli>=1.0.1 (from fonttools[woff]>=4.0.0->weasyprint==62.3->-r requirements.txt (line 22))
+#10 59.56   Downloading brotli-1.2.0-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (6.1 kB)
+#10 60.30 Collecting zopfli>=0.1.4 (from fonttools[woff]>=4.0.0->weasyprint==62.3->-r requirements.txt (line 22))
+#10 60.33   Downloading zopfli-0.4.3-cp310-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (3.5 kB)
+#10 60.39 Collecting deprecated>=1.2 (from limits>=2.3->slowapi==0.1.9->-r requirements.txt (line 23))
+#10 60.70   Downloading deprecated-1.3.1-py2.py3-none-any.whl.metadata (5.9 kB)
+#10 60.96 Collecting packaging>=21 (from limits>=2.3->slowapi==0.1.9->-r requirements.txt (line 23))
+#10 60.99   Downloading packaging-26.2-py3-none-any.whl.metadata (3.5 kB)
+#10 63.81 Collecting wrapt<3,>=1.10 (from deprecated>=1.2->limits>=2.3->slowapi==0.1.9->-r requirements.txt (line 23))
+#10 63.85   Downloading wrapt-2.2.2-cp313-cp313-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (7.4 kB)
+#10 64.30 Collecting huggingface-hub<2.0,>=0.16.4 (from tokenizers>=0.13.0->anthropic==0.34.2->-r requirements.txt (line 19))
+#10 64.57   Downloading huggingface_hub-1.23.0-py3-none-any.whl.metadata (14 kB)
+#10 64.82 Collecting filelock>=3.10.0 (from huggingface-hub<2.0,>=0.16.4->tokenizers>=0.13.0->anthropic==0.34.2->-r requirements.txt (line 19))
+#10 64.85   Downloading filelock-3.29.7-py3-none-any.whl.metadata (2.0 kB)
+#10 64.93 Collecting fsspec>=2023.5.0 (from huggingface-hub<2.0,>=0.16.4->tokenizers>=0.13.0->anthropic==0.34.2->-r requirements.txt (line 19))
+#10 65.16   Downloading fsspec-2026.6.0-py3-none-any.whl.metadata (10 kB)
+#10 65.32 Collecting hf-xet<2.0.0,>=1.5.1 (from huggingface-hub<2.0,>=0.16.4->tokenizers>=0.13.0->anthropic==0.34.2->-r requirements.txt (line 19))
+#10 65.55   Downloading hf_xet-1.5.1-cp37-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (4.9 kB)
+#10 65.65 Collecting tqdm>=4.42.1 (from huggingface-hub<2.0,>=0.16.4->tokenizers>=0.13.0->anthropic==0.34.2->-r requirements.txt (line 19))
+#10 65.80   Downloading tqdm-4.68.4-py3-none-any.whl.metadata (57 kB)
+#10 66.56 Collecting MarkupSafe>=0.9.2 (from Mako->alembic==1.13.2->-r requirements.txt (line 6))
+#10 66.59   Downloading markupsafe-3.0.3-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.7 kB)
+#10 66.62 Downloading fastapi-0.115.0-py3-none-any.whl (94 kB)
+#10 67.31 Downloading pydantic-2.9.2-py3-none-any.whl (434 kB)
+#10 70.76 Downloading uvicorn-0.30.6-py3-none-any.whl (62 kB)
+#10 70.87 Downloading SQLAlchemy-2.0.35-py3-none-any.whl (1.9 MB)
+#10 72.54    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.9/1.9 MB 1.2 MB/s  0:00:01
+#10 72.57 Downloading alembic-1.13.2-py3-none-any.whl (232 kB)
+#10 72.78 Downloading pydantic_settings-2.5.2-py3-none-any.whl (26 kB)
+#10 72.81 Downloading python_dotenv-1.0.1-py3-none-any.whl (19 kB)
+#10 72.87 Downloading redis-5.0.8-py3-none-any.whl (255 kB)
+#10 73.20 Downloading APScheduler-3.10.4-py3-none-any.whl (59 kB)
+#10 73.27 Downloading feedparser-6.0.11-py3-none-any.whl (81 kB)
+#10 73.36 Downloading aiohttp-3.10.5-cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (1.3 MB)
+#10 74.59    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.3/1.3 MB 1.0 MB/s  0:00:01
+#10 74.74 Downloading beautifulsoup4-4.12.3-py3-none-any.whl (147 kB)
+#10 75.00 Downloading lxml-5.3.0-cp313-cp313-manylinux_2_28_x86_64.whl (4.9 MB)
+#10 81.80    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.9/4.9 MB 728.1 kB/s  0:00:06
+#10 81.87 Downloading python_jose-3.3.0-py2.py3-none-any.whl (33 kB)
+#10 81.92 Downloading passlib-1.7.4-py2.py3-none-any.whl (525 kB)
+#10 82.40    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 525.6/525.6 kB 1.3 MB/s  0:00:00
+#10 82.43 Downloading python_multipart-0.0.9-py3-none-any.whl (22 kB)
+#10 82.47 Downloading anthropic-0.34.2-py3-none-any.whl (891 kB)
+#10 83.76    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 891.9/891.9 kB 756.6 kB/s  0:00:01
+#10 83.80 Downloading httpx-0.27.2-py3-none-any.whl (76 kB)
+#10 83.95 Downloading markdown2-2.5.0-py2.py3-none-any.whl (47 kB)
+#10 84.09 Downloading weasyprint-62.3-py3-none-any.whl (289 kB)
+#10 84.48 Downloading slowapi-0.1.9-py3-none-any.whl (14 kB)
+#10 84.52 Downloading pydantic_core-2.23.4-cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (2.1 MB)
+#10 86.25    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.1/2.1 MB 1.2 MB/s  0:00:01
+#10 86.28 Downloading anyio-4.14.1-py3-none-any.whl (124 kB)
+#10 86.41 Downloading distro-1.9.0-py3-none-any.whl (20 kB)
+#10 86.45 Downloading httpcore-1.0.9-py3-none-any.whl (78 kB)
+#10 86.53 Downloading jiter-0.16.0-cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (343 kB)
+#10 87.05 Downloading multidict-6.7.1-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (254 kB)
+#10 87.26 Downloading starlette-0.38.6-py3-none-any.whl (71 kB)
+#10 87.33 Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+#10 87.60 Downloading yarl-1.24.2-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (107 kB)
+#10 87.75 Downloading aiohappyeyeballs-2.7.1-py3-none-any.whl (15 kB)
+#10 87.80 Downloading aiosignal-1.4.0-py3-none-any.whl (7.5 kB)
+#10 87.84 Downloading annotated_types-0.7.0-py3-none-any.whl (13 kB)
+#10 87.88 Downloading attrs-26.1.0-py3-none-any.whl (67 kB)
+#10 88.45 Downloading bcrypt-5.0.0-cp39-abi3-manylinux_2_34_x86_64.whl (278 kB)
+#10 88.90 Downloading cffi-2.1.0-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (221 kB)
+#10 89.22 Downloading click-8.4.2-py3-none-any.whl (119 kB)
+#10 89.36 Downloading cryptography-49.0.0-cp311-abi3-manylinux_2_34_x86_64.whl (4.7 MB)
+#10 93.72    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.7/4.7 MB 1.1 MB/s  0:00:04
+#10 93.75 Downloading cssselect2-0.9.0-py3-none-any.whl (15 kB)
+#10 93.79 Downloading ecdsa-0.19.2-py2.py3-none-any.whl (150 kB)
+#10 93.96 Downloading fonttools-4.63.0-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (5.0 MB)
+#10 98.90    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 5.0/5.0 MB 1.0 MB/s  0:00:04
+#10 98.92 Downloading brotli-1.2.0-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (1.4 MB)
+#10 101.0    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.4/1.4 MB 644.5 kB/s  0:00:02
+#10 101.0 Downloading frozenlist-1.8.0-cp313-cp313-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (234 kB)
+#10 101.4 Downloading h11-0.16.0-py3-none-any.whl (37 kB)
+#10 101.6 Downloading html5lib-1.1-py2.py3-none-any.whl (112 kB)
+#10 101.8 Downloading httptools-0.8.0-cp313-cp313-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (486 kB)
+#10 103.4 Downloading idna-3.18-py3-none-any.whl (65 kB)
+#10 103.6 Downloading limits-5.8.0-py3-none-any.whl (60 kB)
+#10 103.7 Downloading deprecated-1.3.1-py2.py3-none-any.whl (11 kB)
+#10 103.8 Downloading wrapt-2.2.2-cp313-cp313-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (167 kB)
+#10 103.9 Downloading packaging-26.2-py3-none-any.whl (100 kB)
+#10 104.1 Downloading pillow-12.3.0-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (6.9 MB)
+#10 117.0    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.9/6.9 MB 545.2 kB/s  0:00:12
+#10 117.0 Downloading propcache-0.5.2-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (61 kB)
+#10 117.1 Downloading pydyf-0.12.1-py3-none-any.whl (8.0 kB)
+#10 117.1 Downloading pyphen-0.17.2-py3-none-any.whl (2.1 MB)
+#10 118.8    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.1/2.1 MB 1.3 MB/s  0:00:01
+#10 118.8 Downloading pyyaml-6.0.3-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (801 kB)
+#10 119.5    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 801.6/801.6 kB 1.4 MB/s  0:00:00
+#10 119.5 Downloading six-1.17.0-py2.py3-none-any.whl (11 kB)
+#10 119.5 Downloading soupsieve-2.8.4-py3-none-any.whl (37 kB)
+#10 119.6 Downloading tinycss2-1.5.1-py3-none-any.whl (28 kB)
+#10 119.6 Downloading tokenizers-0.23.1-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (3.3 MB)
+#10 121.8    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.3/3.3 MB 1.6 MB/s  0:00:02
+#10 121.8 Downloading huggingface_hub-1.23.0-py3-none-any.whl (770 kB)
+#10 122.2    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 770.3/770.3 kB 2.0 MB/s  0:00:00
+#10 122.2 Downloading hf_xet-1.5.1-cp37-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (4.5 MB)
+#10 124.4    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.5/4.5 MB 2.1 MB/s  0:00:02
+#10 124.4 Downloading filelock-3.29.7-py3-none-any.whl (46 kB)
+#10 124.5 Downloading fsspec-2026.6.0-py3-none-any.whl (203 kB)
+#10 124.5 Downloading tqdm-4.68.4-py3-none-any.whl (676 kB)
+#10 125.0    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 676.6/676.6 kB 1.2 MB/s  0:00:00
+#10 125.0 Downloading tzlocal-5.4.4-py3-none-any.whl (18 kB)
+#10 125.1 Downloading uvloop-0.22.1-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (4.4 MB)
+#10 128.2    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.4/4.4 MB 1.5 MB/s  0:00:03
+#10 128.2 Downloading watchfiles-1.2.0-cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (454 kB)
+#10 128.5 Downloading webencodings-0.5.1-py2.py3-none-any.whl (11 kB)
+#10 128.6 Downloading websockets-16.1-cp313-cp313-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (187 kB)
+#10 129.3 Downloading zopfli-0.4.3-cp310-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (829 kB)
+#10 132.1    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 829.4/829.4 kB 232.0 kB/s  0:00:02
+#10 132.1 Downloading certifi-2026.6.17-py3-none-any.whl (133 kB)
+#10 132.3 Downloading mako-1.3.12-py3-none-any.whl (78 kB)
+#10 132.5 Downloading markupsafe-3.0.3-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (22 kB)
+#10 132.5 Downloading pyasn1-0.6.4-py3-none-any.whl (84 kB)
+#10 132.6 Downloading pycparser-3.0-py3-none-any.whl (48 kB)
+#10 132.7 Downloading pytz-2026.2-py2.py3-none-any.whl (510 kB)
+#10 133.3 Downloading rsa-4.9.1-py3-none-any.whl (34 kB)
+#10 133.4 Downloading sniffio-1.3.1-py3-none-any.whl (10 kB)
+#10 133.7 Building wheels for collected packages: asyncpg, psycopg2-binary, sgmllib3k
+#10 133.7   Building wheel for asyncpg (pyproject.toml): started
+#10 135.3   Building wheel for asyncpg (pyproject.toml): finished with status 'error'
+#10 135.3   error: subprocess-exited-with-error
+#10 135.3   
+#10 135.3   × Building wheel for asyncpg (pyproject.toml) did not run successfully.
+#10 135.3   │ exit code: 1
+#10 135.3   ╰─> [262 lines of output]
+#10 135.3       /tmp/pip-build-env-l3j76zzw/overlay/lib/python3.13/site-packages/setuptools/config/_apply_pyprojecttoml.py:82: SetuptoolsDeprecationWarning: `project.license` as a TOML table is deprecated
+#10 135.3       !!
+#10 135.3       
+#10 135.3               ********************************************************************************
+#10 135.3               Please use a simple string containing a SPDX expression for `project.license`. You can also use `project.license-files`. (Both options available on setuptools>=77.0.0).
+#10 135.3       
+#10 135.3               By 2027-Feb-18, you need to update your project and remove deprecated calls
+#10 135.3               or your builds will no longer be supported.
+#10 135.3       
+#10 135.3               See https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#license for details.
+#10 135.3               ********************************************************************************
+#10 135.3       
+#10 135.3       !!
+#10 135.3         corresp(dist, value, root_dir)
+#10 135.3       /tmp/pip-build-env-l3j76zzw/overlay/lib/python3.13/site-packages/setuptools/config/_apply_pyprojecttoml.py:61: SetuptoolsDeprecationWarning: License classifiers are deprecated.
+#10 135.3       !!
+#10 135.3       
+#10 135.3               ********************************************************************************
+#10 135.3               Please consider removing the following classifiers in favor of a SPDX license expression:
+#10 135.3       
+#10 135.3               License :: OSI Approved :: Apache Software License
+#10 135.3       
+#10 135.3               See https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#license for details.
+#10 135.3               ********************************************************************************
+#10 135.3       
+#10 135.3       !!
+#10 135.3         dist._finalize_license_expression()
+#10 135.3       /tmp/pip-build-env-l3j76zzw/overlay/lib/python3.13/site-packages/setuptools/dist.py:765: SetuptoolsDeprecationWarning: License classifiers are deprecated.
+#10 135.3       !!
+#10 135.3       
+#10 135.3               ********************************************************************************
+#10 135.3               Please consider removing the following classifiers in favor of a SPDX license expression:
+#10 135.3       
+#10 135.3               License :: OSI Approved :: Apache Software License
+#10 135.3       
+#10 135.3               See https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#license for details.
+#10 135.3               ********************************************************************************
+#10 135.3       
+#10 135.3       !!
+#10 135.3         self._finalize_license_expression()
+#10 135.3       running bdist_wheel
+#10 135.3       running build
+#10 135.3       running build_py
+#10 135.3       creating build/lib.linux-x86_64-cpython-313/asyncpg
+#10 135.3       copying asyncpg/cluster.py -> build/lib.linux-x86_64-cpython-313/asyncpg
+#10 135.3       copying asyncpg/types.py -> build/lib.linux-x86_64-cpython-313/asyncpg
+#10 135.3       copying asyncpg/compat.py -> build/lib.linux-x86_64-cpython-313/asyncpg
+#10 135.3       copying asyncpg/prepared_stmt.py -> build/lib.linux-x86_64-cpython-313/asyncpg
+#10 135.3       copying asyncpg/pool.py -> build/lib.linux-x86_64-cpython-313/asyncpg
+#10 135.3       copying asyncpg/connresource.py -> build/lib.linux-x86_64-cpython-313/asyncpg
+#10 135.3       copying asyncpg/transaction.py -> build/lib.linux-x86_64-cpython-313/asyncpg
+#10 135.3       copying asyncpg/serverversion.py -> build/lib.linux-x86_64-cpython-313/asyncpg
+#10 135.3       copying asyncpg/introspection.py -> build/lib.linux-x86_64-cpython-313/asyncpg
+#10 135.3       copying asyncpg/__init__.py -> build/lib.linux-x86_64-cpython-313/asyncpg
+#10 135.3       copying asyncpg/_version.py -> build/lib.linux-x86_64-cpython-313/asyncpg
+#10 135.3       copying asyncpg/_asyncio_compat.py -> build/lib.linux-x86_64-cpython-313/asyncpg
+#10 135.3       copying asyncpg/utils.py -> build/lib.linux-x86_64-cpython-313/asyncpg
+#10 135.3       copying asyncpg/cursor.py -> build/lib.linux-x86_64-cpython-313/asyncpg
+#10 135.3       copying asyncpg/connection.py -> build/lib.linux-x86_64-cpython-313/asyncpg
+#10 135.3       copying asyncpg/connect_utils.py -> build/lib.linux-x86_64-cpython-313/asyncpg
+#10 135.3       creating build/lib.linux-x86_64-cpython-313/asyncpg/_testbase
+#10 135.3       copying asyncpg/_testbase/fuzzer.py -> build/lib.linux-x86_64-cpython-313/asyncpg/_testbase
+#10 135.3       copying asyncpg/_testbase/__init__.py -> build/lib.linux-x86_64-cpython-313/asyncpg/_testbase
+#10 135.3       creating build/lib.linux-x86_64-cpython-313/asyncpg/pgproto
+#10 135.3       copying asyncpg/pgproto/types.py -> build/lib.linux-x86_64-cpython-313/asyncpg/pgproto
+#10 135.3       copying asyncpg/pgproto/__init__.py -> build/lib.linux-x86_64-cpython-313/asyncpg/pgproto
+#10 135.3       creating build/lib.linux-x86_64-cpython-313/asyncpg/exceptions
+#10 135.3       copying asyncpg/exceptions/__init__.py -> build/lib.linux-x86_64-cpython-313/asyncpg/exceptions
+#10 135.3       copying asyncpg/exceptions/_base.py -> build/lib.linux-x86_64-cpython-313/asyncpg/exceptions
+#10 135.3       creating build/lib.linux-x86_64-cpython-313/asyncpg/protocol
+#10 135.3       copying asyncpg/protocol/__init__.py -> build/lib.linux-x86_64-cpython-313/asyncpg/protocol
+#10 135.3       creating build/lib.linux-x86_64-cpython-313/asyncpg/protocol/codecs
+#10 135.3       copying asyncpg/protocol/codecs/__init__.py -> build/lib.linux-x86_64-cpython-313/asyncpg/protocol/codecs
+#10 135.3       running egg_info
+#10 135.3       writing asyncpg.egg-info/PKG-INFO
+#10 135.3       writing dependency_links to asyncpg.egg-info/dependency_links.txt
+#10 135.3       writing requirements to asyncpg.egg-info/requires.txt
+#10 135.3       writing top-level names to asyncpg.egg-info/top_level.txt
+#10 135.3       reading manifest file 'asyncpg.egg-info/SOURCES.txt'
+#10 135.3       reading manifest template 'MANIFEST.in'
+#10 135.3       warning: no files found matching '*.py' under directory 'examples'
+#10 135.3       adding license file 'LICENSE'
+#10 135.3       adding license file 'AUTHORS'
+#10 135.3       writing manifest file 'asyncpg.egg-info/SOURCES.txt'
+#10 135.3       copying asyncpg/pgproto/__init__.pxd -> build/lib.linux-x86_64-cpython-313/asyncpg/pgproto
+#10 135.3       copying asyncpg/pgproto/buffer.pxd -> build/lib.linux-x86_64-cpython-313/asyncpg/pgproto
+#10 135.3       copying asyncpg/pgproto/buffer.pyx -> build/lib.linux-x86_64-cpython-313/asyncpg/pgproto
+#10 135.3       copying asyncpg/pgproto/consts.pxi -> build/lib.linux-x86_64-cpython-313/asyncpg/pgproto
+#10 135.3       copying asyncpg/pgproto/cpythonx.pxd -> build/lib.linux-x86_64-cpython-313/asyncpg/pgproto
+#10 135.3       copying asyncpg/pgproto/debug.pxd -> build/lib.linux-x86_64-cpython-313/asyncpg/pgproto
+#10 135.3       copying asyncpg/pgproto/frb.pxd -> build/lib.linux-x86_64-cpython-313/asyncpg/pgproto
+#10 135.3       copying asyncpg/pgproto/frb.pyx -> build/lib.linux-x86_64-cpython-313/asyncpg/pgproto
+#10 135.3       copying asyncpg/pgproto/hton.pxd -> build/lib.linux-x86_64-cpython-313/asyncpg/pgproto
+#10 135.3       copying asyncpg/pgproto/pgproto.pxd -> build/lib.linux-x86_64-cpython-313/asyncpg/pgproto
+#10 135.3       copying asyncpg/pgproto/pgproto.pyx -> build/lib.linux-x86_64-cpython-313/asyncpg/pgproto
+#10 135.3       copying asyncpg/pgproto/tohex.pxd -> build/lib.linux-x86_64-cpython-313/asyncpg/pgproto
+#10 135.3       copying asyncpg/pgproto/uuid.pyx -> build/lib.linux-x86_64-cpython-313/asyncpg/pgproto
+#10 135.3       copying asyncpg/protocol/consts.pxi -> build/lib.linux-x86_64-cpython-313/asyncpg/protocol
+#10 135.3       copying asyncpg/protocol/coreproto.pxd -> build/lib.linux-x86_64-cpython-313/asyncpg/protocol
+#10 135.3       copying asyncpg/protocol/coreproto.pyx -> build/lib.linux-x86_64-cpython-313/asyncpg/protocol
+#10 135.3       copying asyncpg/protocol/cpythonx.pxd -> build/lib.linux-x86_64-cpython-313/asyncpg/protocol
+#10 135.3       copying asyncpg/protocol/encodings.pyx -> build/lib.linux-x86_64-cpython-313/asyncpg/protocol
+#10 135.3       copying asyncpg/protocol/pgtypes.pxi -> build/lib.linux-x86_64-cpython-313/asyncpg/protocol
+#10 135.3       copying asyncpg/protocol/prepared_stmt.pxd -> build/lib.linux-x86_64-cpython-313/asyncpg/protocol
+#10 135.3       copying asyncpg/protocol/prepared_stmt.pyx -> build/lib.linux-x86_64-cpython-313/asyncpg/protocol
+#10 135.3       copying asyncpg/protocol/protocol.pxd -> build/lib.linux-x86_64-cpython-313/asyncpg/protocol
+#10 135.3       copying asyncpg/protocol/protocol.pyx -> build/lib.linux-x86_64-cpython-313/asyncpg/protocol
+#10 135.3       copying asyncpg/protocol/scram.pxd -> build/lib.linux-x86_64-cpython-313/asyncpg/protocol
+#10 135.3       copying asyncpg/protocol/scram.pyx -> build/lib.linux-x86_64-cpython-313/asyncpg/protocol
+#10 135.3       copying asyncpg/protocol/settings.pxd -> build/lib.linux-x86_64-cpython-313/asyncpg/protocol
+#10 135.3       copying asyncpg/protocol/settings.pyx -> build/lib.linux-x86_64-cpython-313/asyncpg/protocol
+#10 135.3       creating build/lib.linux-x86_64-cpython-313/asyncpg/pgproto/codecs
+#10 135.3       copying asyncpg/pgproto/codecs/__init__.pxd -> build/lib.linux-x86_64-cpython-313/asyncpg/pgproto/codecs
+#10 135.3       copying asyncpg/pgproto/codecs/bits.pyx -> build/lib.linux-x86_64-cpython-313/asyncpg/pgproto/codecs
+#10 135.3       copying asyncpg/pgproto/codecs/bytea.pyx -> build/lib.linux-x86_64-cpython-313/asyncpg/pgproto/codecs
+#10 135.3       copying asyncpg/pgproto/codecs/context.pyx -> build/lib.linux-x86_64-cpython-313/asyncpg/pgproto/codecs
+#10 135.3       copying asyncpg/pgproto/codecs/datetime.pyx -> build/lib.linux-x86_64-cpython-313/asyncpg/pgproto/codecs
+#10 135.3       copying asyncpg/pgproto/codecs/float.pyx -> build/lib.linux-x86_64-cpython-313/asyncpg/pgproto/codecs
+#10 135.3       copying asyncpg/pgproto/codecs/geometry.pyx -> build/lib.linux-x86_64-cpython-313/asyncpg/pgproto/codecs
+#10 135.3       copying asyncpg/pgproto/codecs/hstore.pyx -> build/lib.linux-x86_64-cpython-313/asyncpg/pgproto/codecs
+#10 135.3       copying asyncpg/pgproto/codecs/int.pyx -> build/lib.linux-x86_64-cpython-313/asyncpg/pgproto/codecs
+#10 135.3       copying asyncpg/pgproto/codecs/json.pyx -> build/lib.linux-x86_64-cpython-313/asyncpg/pgproto/codecs
+#10 135.3       copying asyncpg/pgproto/codecs/jsonpath.pyx -> build/lib.linux-x86_64-cpython-313/asyncpg/pgproto/codecs
+#10 135.3       copying asyncpg/pgproto/codecs/misc.pyx -> build/lib.linux-x86_64-cpython-313/asyncpg/pgproto/codecs
+#10 135.3       copying asyncpg/pgproto/codecs/network.pyx -> build/lib.linux-x86_64-cpython-313/asyncpg/pgproto/codecs
+#10 135.3       copying asyncpg/pgproto/codecs/numeric.pyx -> build/lib.linux-x86_64-cpython-313/asyncpg/pgproto/codecs
+#10 135.3       copying asyncpg/pgproto/codecs/pg_snapshot.pyx -> build/lib.linux-x86_64-cpython-313/asyncpg/pgproto/codecs
+#10 135.3       copying asyncpg/pgproto/codecs/text.pyx -> build/lib.linux-x86_64-cpython-313/asyncpg/pgproto/codecs
+#10 135.3       copying asyncpg/pgproto/codecs/tid.pyx -> build/lib.linux-x86_64-cpython-313/asyncpg/pgproto/codecs
+#10 135.3       copying asyncpg/pgproto/codecs/uuid.pyx -> build/lib.linux-x86_64-cpython-313/asyncpg/pgproto/codecs
+#10 135.3       creating build/lib.linux-x86_64-cpython-313/asyncpg/protocol/record
+#10 135.3       copying asyncpg/protocol/record/__init__.pxd -> build/lib.linux-x86_64-cpython-313/asyncpg/protocol/record
+#10 135.3       copying asyncpg/protocol/codecs/array.pyx -> build/lib.linux-x86_64-cpython-313/asyncpg/protocol/codecs
+#10 135.3       copying asyncpg/protocol/codecs/base.pxd -> build/lib.linux-x86_64-cpython-313/asyncpg/protocol/codecs
+#10 135.3       copying asyncpg/protocol/codecs/base.pyx -> build/lib.linux-x86_64-cpython-313/asyncpg/protocol/codecs
+#10 135.3       copying asyncpg/protocol/codecs/pgproto.pyx -> build/lib.linux-x86_64-cpython-313/asyncpg/protocol/codecs
+#10 135.3       copying asyncpg/protocol/codecs/range.pyx -> build/lib.linux-x86_64-cpython-313/asyncpg/protocol/codecs
+#10 135.3       copying asyncpg/protocol/codecs/record.pyx -> build/lib.linux-x86_64-cpython-313/asyncpg/protocol/codecs
+#10 135.3       copying asyncpg/protocol/codecs/textutils.pyx -> build/lib.linux-x86_64-cpython-313/asyncpg/protocol/codecs
+#10 135.3       running build_ext
+#10 135.3       building 'asyncpg.pgproto.pgproto' extension
+#10 135.3       creating build/temp.linux-x86_64-cpython-313/asyncpg/pgproto
+#10 135.3       gcc -fno-strict-overflow -Wsign-compare -DNDEBUG -g -O3 -Wall -fPIC -I/usr/local/include/python3.13 -c asyncpg/pgproto/pgproto.c -o build/temp.linux-x86_64-cpython-313/asyncpg/pgproto/pgproto.o -O2 -fsigned-char -Wall -Wsign-compare -Wconversion
+#10 135.3       asyncpg/pgproto/pgproto.c:864:1: warning: ‘Py_UNICODE’ is deprecated [-Wdeprecated-declarations]
+#10 135.3         864 | static CYTHON_INLINE size_t __Pyx_Py_UNICODE_strlen(const Py_UNICODE *u) {
+#10 135.3             | ^~~~~~
+#10 135.3       asyncpg/pgproto/pgproto.c: In function ‘__Pyx_Py_UNICODE_strlen’:
+#10 135.3       asyncpg/pgproto/pgproto.c:865:5: warning: ‘Py_UNICODE’ is deprecated [-Wdeprecated-declarations]
+#10 135.3         865 |     const Py_UNICODE *u_end = u;
+#10 135.3             |     ^~~~~
+#10 135.3       asyncpg/pgproto/pgproto.c: In function ‘__Pyx_init_assertions_enabled’:
+#10 135.3       asyncpg/pgproto/pgproto.c:1667:39: error: implicit declaration of function ‘_PyInterpreterState_GetConfig’; did you mean ‘PyInterpreterState_GetID’? [-Wimplicit-function-declaration]
+#10 135.3        1667 |     __pyx_assertions_enabled_flag = ! _PyInterpreterState_GetConfig(__Pyx_PyThreadState_Current->interp)->optimization_level;
+#10 135.3             |                                       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+#10 135.3             |                                       PyInterpreterState_GetID
+#10 135.3       asyncpg/pgproto/pgproto.c:1667:105: error: invalid type argument of ‘->’ (have ‘int’)
+#10 135.3        1667 |     __pyx_assertions_enabled_flag = ! _PyInterpreterState_GetConfig(__Pyx_PyThreadState_Current->interp)->optimization_level;
+#10 135.3             |                                                                                                         ^~
+#10 135.3       asyncpg/pgproto/pgproto.c: In function ‘__Pyx_PyUnicode_Join’:
+#10 135.3       asyncpg/pgproto/pgproto.c:38932:13: error: implicit declaration of function ‘_PyUnicode_FastCopyCharacters’; did you mean ‘PyUnicode_CopyCharacters’? [-Wimplicit-function-declaration]
+#10 135.3       38932 |             _PyUnicode_FastCopyCharacters(result_uval, char_pos, uval, 0, ulength);
+#10 135.3             |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+#10 135.3             |             PyUnicode_CopyCharacters
+#10 135.3       In file included from /usr/local/include/python3.13/internal/pycore_code.h:12,
+#10 135.3                        from /usr/local/include/python3.13/internal/pycore_frame.h:13,
+#10 135.3                        from asyncpg/pgproto/pgproto.c:41520:
+#10 135.3       /usr/local/include/python3.13/internal/pycore_backoff.h: In function ‘make_backoff_counter’:
+#10 135.3       /usr/local/include/python3.13/internal/pycore_backoff.h:66:20: warning: conversion from ‘uint16_t’ {aka ‘short unsigned int’} to ‘short unsigned int:12’ may change value [-Wconversion]
+#10 135.3          66 |     result.value = value;
+#10 135.3             |                    ^~~~~
+#10 135.3       /usr/local/include/python3.13/internal/pycore_backoff.h:67:22: warning: conversion from ‘uint16_t’ {aka ‘short unsigned int’} to ‘unsigned char:4’ may change value [-Wconversion]
+#10 135.3          67 |     result.backoff = backoff;
+#10 135.3             |                      ^~~~~~~
+#10 135.3       /usr/local/include/python3.13/internal/pycore_backoff.h: In function ‘restart_backoff_counter’:
+#10 135.3       /usr/local/include/python3.13/internal/pycore_backoff.h:84:66: warning: conversion from ‘int’ to ‘uint16_t’ {aka ‘short unsigned int’} may change value [-Wconversion]
+#10 135.3          84 |         return make_backoff_counter((1 << (counter.backoff + 1)) - 1, counter.backoff + 1);
+#10 135.3             |                                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~
+#10 135.3       /usr/local/include/python3.13/internal/pycore_frame.h: In function ‘_PyFrame_SafeGetLasti’:
+#10 135.3       /usr/local/include/python3.13/internal/pycore_frame.h:166:51: warning: conversion to ‘long unsigned int’ from ‘int’ may change the sign of the result [-Wsign-conversion]
+#10 135.3         166 |     return (int)(f->instr_ptr - _PyCode_CODE(co)) * sizeof(_Py_CODEUNIT);
+#10 135.3             |                                                   ^
+#10 135.3       asyncpg/pgproto/pgproto.c: In function ‘__Pyx_PyInt_As_int’:
+#10 135.3       asyncpg/pgproto/pgproto.c:41809:27: error: too few arguments to function ‘_PyLong_AsByteArray’
+#10 135.3       41809 |                 int ret = _PyLong_AsByteArray((PyLongObject *)v,
+#10 135.3             |                           ^~~~~~~~~~~~~~~~~~~
+#10 135.3       In file included from /usr/local/include/python3.13/longobject.h:107,
+#10 135.3                        from /usr/local/include/python3.13/Python.h:82,
+#10 135.3                        from asyncpg/pgproto/pgproto.c:33:
+#10 135.3       /usr/local/include/python3.13/cpython/longobject.h:111:17: note: declared here
+#10 135.3         111 | PyAPI_FUNC(int) _PyLong_AsByteArray(PyLongObject* v,
+#10 135.3             |                 ^~~~~~~~~~~~~~~~~~~
+#10 135.3       asyncpg/pgproto/pgproto.c: In function ‘__Pyx_PyInt_As_int64_t’:
+#10 135.3       asyncpg/pgproto/pgproto.c:42043:27: error: too few arguments to function ‘_PyLong_AsByteArray’
+#10 135.3       42043 |                 int ret = _PyLong_AsByteArray((PyLongObject *)v,
+#10 135.3             |                           ^~~~~~~~~~~~~~~~~~~
+#10 135.3       /usr/local/include/python3.13/cpython/longobject.h:111:17: note: declared here
+#10 135.3         111 | PyAPI_FUNC(int) _PyLong_AsByteArray(PyLongObject* v,
+#10 135.3             |                 ^~~~~~~~~~~~~~~~~~~
+#10 135.3       asyncpg/pgproto/pgproto.c: In function ‘__Pyx_PyInt_As_int32_t’:
+#10 135.3       asyncpg/pgproto/pgproto.c:42239:27: error: too few arguments to function ‘_PyLong_AsByteArray’
+#10 135.3       42239 |                 int ret = _PyLong_AsByteArray((PyLongObject *)v,
+#10 135.3             |                           ^~~~~~~~~~~~~~~~~~~
+#10 135.3       /usr/local/include/python3.13/cpython/longobject.h:111:17: note: declared here
+#10 135.3         111 | PyAPI_FUNC(int) _PyLong_AsByteArray(PyLongObject* v,
+#10 135.3             |                 ^~~~~~~~~~~~~~~~~~~
+#10 135.3       asyncpg/pgproto/pgproto.c: In function ‘__Pyx_PyInt_As_long’:
+#10 135.3       asyncpg/pgproto/pgproto.c:42435:27: error: too few arguments to function ‘_PyLong_AsByteArray’
+#10 135.3       42435 |                 int ret = _PyLong_AsByteArray((PyLongObject *)v,
+#10 135.3             |                           ^~~~~~~~~~~~~~~~~~~
+#10 135.3       /usr/local/include/python3.13/cpython/longobject.h:111:17: note: declared here
+#10 135.3         111 | PyAPI_FUNC(int) _PyLong_AsByteArray(PyLongObject* v,
+#10 135.3             |                 ^~~~~~~~~~~~~~~~~~~
+#10 135.3       asyncpg/pgproto/pgproto.c: In function ‘__Pyx_PyInt_As_unsigned_char’:
+#10 135.3       asyncpg/pgproto/pgproto.c:42745:27: error: too few arguments to function ‘_PyLong_AsByteArray’
+#10 135.3       42745 |                 int ret = _PyLong_AsByteArray((PyLongObject *)v,
+#10 135.3             |                           ^~~~~~~~~~~~~~~~~~~
+#10 135.3       /usr/local/include/python3.13/cpython/longobject.h:111:17: note: declared here
+#10 135.3         111 | PyAPI_FUNC(int) _PyLong_AsByteArray(PyLongObject* v,
+#10 135.3             |                 ^~~~~~~~~~~~~~~~~~~
+#10 135.3       asyncpg/pgproto/pgproto.c: In function ‘__Pyx_PyInt_As_int16_t’:
+#10 135.3       asyncpg/pgproto/pgproto.c:43055:27: error: too few arguments to function ‘_PyLong_AsByteArray’
+#10 135.3       43055 |                 int ret = _PyLong_AsByteArray((PyLongObject *)v,
+#10 135.3             |                           ^~~~~~~~~~~~~~~~~~~
+#10 135.3       /usr/local/include/python3.13/cpython/longobject.h:111:17: note: declared here
+#10 135.3         111 | PyAPI_FUNC(int) _PyLong_AsByteArray(PyLongObject* v,
+#10 135.3             |                 ^~~~~~~~~~~~~~~~~~~
+#10 135.3       asyncpg/pgproto/pgproto.c: In function ‘__Pyx_PyInt_As_char’:
+#10 135.3       asyncpg/pgproto/pgproto.c:43289:27: error: too few arguments to function ‘_PyLong_AsByteArray’
+#10 135.3       43289 |                 int ret = _PyLong_AsByteArray((PyLongObject *)v,
+#10 135.3             |                           ^~~~~~~~~~~~~~~~~~~
+#10 135.3       /usr/local/include/python3.13/cpython/longobject.h:111:17: note: declared here
+#10 135.3         111 | PyAPI_FUNC(int) _PyLong_AsByteArray(PyLongObject* v,
+#10 135.3             |                 ^~~~~~~~~~~~~~~~~~~
+#10 135.3       asyncpg/pgproto/pgproto.c: In function ‘__Pyx_PyInt_As_int8_t’:
+#10 135.3       asyncpg/pgproto/pgproto.c:43485:27: error: too few arguments to function ‘_PyLong_AsByteArray’
+#10 135.3       43485 |                 int ret = _PyLong_AsByteArray((PyLongObject *)v,
+#10 135.3             |                           ^~~~~~~~~~~~~~~~~~~
+#10 135.3       /usr/local/include/python3.13/cpython/longobject.h:111:17: note: declared here
+#10 135.3         111 | PyAPI_FUNC(int) _PyLong_AsByteArray(PyLongObject* v,
+#10 135.3             |                 ^~~~~~~~~~~~~~~~~~~
+#10 135.3       asyncpg/pgproto/pgproto.c: In function ‘__Pyx_PyInt_As_uint32_t’:
+#10 135.3       asyncpg/pgproto/pgproto.c:43719:27: error: too few arguments to function ‘_PyLong_AsByteArray’
+#10 135.3       43719 |                 int ret = _PyLong_AsByteArray((PyLongObject *)v,
+#10 135.3             |                           ^~~~~~~~~~~~~~~~~~~
+#10 135.3       /usr/local/include/python3.13/cpython/longobject.h:111:17: note: declared here
+#10 135.3         111 | PyAPI_FUNC(int) _PyLong_AsByteArray(PyLongObject* v,
+#10 135.3             |                 ^~~~~~~~~~~~~~~~~~~
+#10 135.3       asyncpg/pgproto/pgproto.c: In function ‘__Pyx_PyInt_As_uint64_t’:
+#10 135.3       asyncpg/pgproto/pgproto.c:43915:27: error: too few arguments to function ‘_PyLong_AsByteArray’
+#10 135.3       43915 |                 int ret = _PyLong_AsByteArray((PyLongObject *)v,
+#10 135.3             |                           ^~~~~~~~~~~~~~~~~~~
+#10 135.3       /usr/local/include/python3.13/cpython/longobject.h:111:17: note: declared here
+#10 135.3         111 | PyAPI_FUNC(int) _PyLong_AsByteArray(PyLongObject* v,
+#10 135.3             |                 ^~~~~~~~~~~~~~~~~~~
+#10 135.3       asyncpg/pgproto/pgproto.c: At top level:
+#10 135.3       asyncpg/pgproto/pgproto.c:23994:18: warning: ‘__pyx_f_7asyncpg_7pgproto_7pgproto_json_decode’ defined but not used [-Wunused-function]
+#10 135.3       23994 | static PyObject *__pyx_f_7asyncpg_7pgproto_7pgproto_json_decode(struct __pyx_obj_7asyncpg_7pgproto_7pgproto_CodecContext *__pyx_v_settings, struct __pyx_t_7asyncpg_7pgproto_7pgproto_FRBuffer *__pyx_v_buf) {
+#10 135.3             |                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+#10 135.3       asyncpg/pgproto/pgproto.c:23886:18: warning: ‘__pyx_f_7asyncpg_7pgproto_7pgproto_json_encode’ defined but not used [-Wunused-function]
+#10 135.3       23886 | static PyObject *__pyx_f_7asyncpg_7pgproto_7pgproto_json_encode(struct __pyx_obj_7asyncpg_7pgproto_7pgproto_CodecContext *__pyx_v_settings, struct __pyx_obj_7asyncpg_7pgproto_7pgproto_WriteBuffer *__pyx_v_buf, PyObject *__pyx_v_obj) {
+#10 135.3             |                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+#10 135.3       error: command '/usr/bin/gcc' failed with exit code 1
+#10 135.3       [end of output]
+#10 135.3   
+#10 135.3   note: This error originates from a subprocess, and is likely not a problem with pip.
+#10 135.3   ERROR: Failed building wheel for asyncpg
+#10 135.3   Building wheel for psycopg2-binary (pyproject.toml): started
+#10 143.0   Building wheel for psycopg2-binary (pyproject.toml): finished with status 'error'
+#10 143.0   error: subprocess-exited-with-error
+#10 143.0   
+#10 143.0   × Building wheel for psycopg2-binary (pyproject.toml) did not run successfully.
+#10 143.0   │ exit code: 1
+#10 143.0   ╰─> [143 lines of output]
+#10 143.0       /tmp/pip-build-env-v6bhftij/overlay/lib/python3.13/site-packages/setuptools/dist.py:765: SetuptoolsDeprecationWarning: License classifiers are deprecated.
+#10 143.0       !!
+#10 143.0       
+#10 143.0               ********************************************************************************
+#10 143.0               Please consider removing the following classifiers in favor of a SPDX license expression:
+#10 143.0       
+#10 143.0               License :: OSI Approved :: GNU Library or Lesser General Public License (LGPL)
+#10 143.0       
+#10 143.0               See https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#license for details.
+#10 143.0               ********************************************************************************
+#10 143.0       
+#10 143.0       !!
+#10 143.0         self._finalize_license_expression()
+#10 143.0       running bdist_wheel
+#10 143.0       running build
+#10 143.0       running build_py
+#10 143.0       creating build/lib.linux-x86_64-cpython-313/psycopg2
+#10 143.0       copying lib/sql.py -> build/lib.linux-x86_64-cpython-313/psycopg2
+#10 143.0       copying lib/errors.py -> build/lib.linux-x86_64-cpython-313/psycopg2
+#10 143.0       copying lib/pool.py -> build/lib.linux-x86_64-cpython-313/psycopg2
+#10 143.0       copying lib/errorcodes.py -> build/lib.linux-x86_64-cpython-313/psycopg2
+#10 143.0       copying lib/_range.py -> build/lib.linux-x86_64-cpython-313/psycopg2
+#10 143.0       copying lib/_json.py -> build/lib.linux-x86_64-cpython-313/psycopg2
+#10 143.0       copying lib/extensions.py -> build/lib.linux-x86_64-cpython-313/psycopg2
+#10 143.0       copying lib/extras.py -> build/lib.linux-x86_64-cpython-313/psycopg2
+#10 143.0       copying lib/__init__.py -> build/lib.linux-x86_64-cpython-313/psycopg2
+#10 143.0       copying lib/_ipaddress.py -> build/lib.linux-x86_64-cpython-313/psycopg2
+#10 143.0       copying lib/tz.py -> build/lib.linux-x86_64-cpython-313/psycopg2
+#10 143.0       running build_ext
+#10 143.0       building 'psycopg2._psycopg' extension
+#10 143.0       creating build/temp.linux-x86_64-cpython-313/psycopg
+#10 143.0       gcc -fno-strict-overflow -Wsign-compare -DNDEBUG -g -O3 -Wall -fPIC "-DPSYCOPG_VERSION=2.9.9 (dt dec pq3 ext lo64)" -DPSYCOPG_DEBUG=1 -DPG_VERSION_NUM=170010 -DHAVE_LO64=1 -DPSYCOPG_DEBUG=1 -I/usr/local/include/python3.13 -I. -I/usr/include/postgresql -I/usr/include/postgresql/17/server -I/usr/include/libxml2 -c psycopg/adapter_asis.c -o build/temp.linux-x86_64-cpython-313/psycopg/adapter_asis.o -Wdeclaration-after-statement
+#10 143.0       gcc -fno-strict-overflow -Wsign-compare -DNDEBUG -g -O3 -Wall -fPIC "-DPSYCOPG_VERSION=2.9.9 (dt dec pq3 ext lo64)" -DPSYCOPG_DEBUG=1 -DPG_VERSION_NUM=170010 -DHAVE_LO64=1 -DPSYCOPG_DEBUG=1 -I/usr/local/include/python3.13 -I. -I/usr/include/postgresql -I/usr/include/postgresql/17/server -I/usr/include/libxml2 -c psycopg/adapter_binary.c -o build/temp.linux-x86_64-cpython-313/psycopg/adapter_binary.o -Wdeclaration-after-statement
+#10 143.0       gcc -fno-strict-overflow -Wsign-compare -DNDEBUG -g -O3 -Wall -fPIC "-DPSYCOPG_VERSION=2.9.9 (dt dec pq3 ext lo64)" -DPSYCOPG_DEBUG=1 -DPG_VERSION_NUM=170010 -DHAVE_LO64=1 -DPSYCOPG_DEBUG=1 -I/usr/local/include/python3.13 -I. -I/usr/include/postgresql -I/usr/include/postgresql/17/server -I/usr/include/libxml2 -c psycopg/adapter_datetime.c -o build/temp.linux-x86_64-cpython-313/psycopg/adapter_datetime.o -Wdeclaration-after-statement
+#10 143.0       gcc -fno-strict-overflow -Wsign-compare -DNDEBUG -g -O3 -Wall -fPIC "-DPSYCOPG_VERSION=2.9.9 (dt dec pq3 ext lo64)" -DPSYCOPG_DEBUG=1 -DPG_VERSION_NUM=170010 -DHAVE_LO64=1 -DPSYCOPG_DEBUG=1 -I/usr/local/include/python3.13 -I. -I/usr/include/postgresql -I/usr/include/postgresql/17/server -I/usr/include/libxml2 -c psycopg/adapter_list.c -o build/temp.linux-x86_64-cpython-313/psycopg/adapter_list.o -Wdeclaration-after-statement
+#10 143.0       gcc -fno-strict-overflow -Wsign-compare -DNDEBUG -g -O3 -Wall -fPIC "-DPSYCOPG_VERSION=2.9.9 (dt dec pq3 ext lo64)" -DPSYCOPG_DEBUG=1 -DPG_VERSION_NUM=170010 -DHAVE_LO64=1 -DPSYCOPG_DEBUG=1 -I/usr/local/include/python3.13 -I. -I/usr/include/postgresql -I/usr/include/postgresql/17/server -I/usr/include/libxml2 -c psycopg/adapter_pboolean.c -o build/temp.linux-x86_64-cpython-313/psycopg/adapter_pboolean.o -Wdeclaration-after-statement
+#10 143.0       gcc -fno-strict-overflow -Wsign-compare -DNDEBUG -g -O3 -Wall -fPIC "-DPSYCOPG_VERSION=2.9.9 (dt dec pq3 ext lo64)" -DPSYCOPG_DEBUG=1 -DPG_VERSION_NUM=170010 -DHAVE_LO64=1 -DPSYCOPG_DEBUG=1 -I/usr/local/include/python3.13 -I. -I/usr/include/postgresql -I/usr/include/postgresql/17/server -I/usr/include/libxml2 -c psycopg/adapter_pdecimal.c -o build/temp.linux-x86_64-cpython-313/psycopg/adapter_pdecimal.o -Wdeclaration-after-statement
+#10 143.0       gcc -fno-strict-overflow -Wsign-compare -DNDEBUG -g -O3 -Wall -fPIC "-DPSYCOPG_VERSION=2.9.9 (dt dec pq3 ext lo64)" -DPSYCOPG_DEBUG=1 -DPG_VERSION_NUM=170010 -DHAVE_LO64=1 -DPSYCOPG_DEBUG=1 -I/usr/local/include/python3.13 -I. -I/usr/include/postgresql -I/usr/include/postgresql/17/server -I/usr/include/libxml2 -c psycopg/adapter_pfloat.c -o build/temp.linux-x86_64-cpython-313/psycopg/adapter_pfloat.o -Wdeclaration-after-statement
+#10 143.0       gcc -fno-strict-overflow -Wsign-compare -DNDEBUG -g -O3 -Wall -fPIC "-DPSYCOPG_VERSION=2.9.9 (dt dec pq3 ext lo64)" -DPSYCOPG_DEBUG=1 -DPG_VERSION_NUM=170010 -DHAVE_LO64=1 -DPSYCOPG_DEBUG=1 -I/usr/local/include/python3.13 -I. -I/usr/include/postgresql -I/usr/include/postgresql/17/server -I/usr/include/libxml2 -c psycopg/adapter_pint.c -o build/temp.linux-x86_64-cpython-313/psycopg/adapter_pint.o -Wdeclaration-after-statement
+#10 143.0       gcc -fno-strict-overflow -Wsign-compare -DNDEBUG -g -O3 -Wall -fPIC "-DPSYCOPG_VERSION=2.9.9 (dt dec pq3 ext lo64)" -DPSYCOPG_DEBUG=1 -DPG_VERSION_NUM=170010 -DHAVE_LO64=1 -DPSYCOPG_DEBUG=1 -I/usr/local/include/python3.13 -I. -I/usr/include/postgresql -I/usr/include/postgresql/17/server -I/usr/include/libxml2 -c psycopg/adapter_qstring.c -o build/temp.linux-x86_64-cpython-313/psycopg/adapter_qstring.o -Wdeclaration-after-statement
+#10 143.0       gcc -fno-strict-overflow -Wsign-compare -DNDEBUG -g -O3 -Wall -fPIC "-DPSYCOPG_VERSION=2.9.9 (dt dec pq3 ext lo64)" -DPSYCOPG_DEBUG=1 -DPG_VERSION_NUM=170010 -DHAVE_LO64=1 -DPSYCOPG_DEBUG=1 -I/usr/local/include/python3.13 -I. -I/usr/include/postgresql -I/usr/include/postgresql/17/server -I/usr/include/libxml2 -c psycopg/aix_support.c -o build/temp.linux-x86_64-cpython-313/psycopg/aix_support.o -Wdeclaration-after-statement
+#10 143.0       gcc -fno-strict-overflow -Wsign-compare -DNDEBUG -g -O3 -Wall -fPIC "-DPSYCOPG_VERSION=2.9.9 (dt dec pq3 ext lo64)" -DPSYCOPG_DEBUG=1 -DPG_VERSION_NUM=170010 -DHAVE_LO64=1 -DPSYCOPG_DEBUG=1 -I/usr/local/include/python3.13 -I. -I/usr/include/postgresql -I/usr/include/postgresql/17/server -I/usr/include/libxml2 -c psycopg/bytes_format.c -o build/temp.linux-x86_64-cpython-313/psycopg/bytes_format.o -Wdeclaration-after-statement
+#10 143.0       gcc -fno-strict-overflow -Wsign-compare -DNDEBUG -g -O3 -Wall -fPIC "-DPSYCOPG_VERSION=2.9.9 (dt dec pq3 ext lo64)" -DPSYCOPG_DEBUG=1 -DPG_VERSION_NUM=170010 -DHAVE_LO64=1 -DPSYCOPG_DEBUG=1 -I/usr/local/include/python3.13 -I. -I/usr/include/postgresql -I/usr/include/postgresql/17/server -I/usr/include/libxml2 -c psycopg/column_type.c -o build/temp.linux-x86_64-cpython-313/psycopg/column_type.o -Wdeclaration-after-statement
+#10 143.0       gcc -fno-strict-overflow -Wsign-compare -DNDEBUG -g -O3 -Wall -fPIC "-DPSYCOPG_VERSION=2.9.9 (dt dec pq3 ext lo64)" -DPSYCOPG_DEBUG=1 -DPG_VERSION_NUM=170010 -DHAVE_LO64=1 -DPSYCOPG_DEBUG=1 -I/usr/local/include/python3.13 -I. -I/usr/include/postgresql -I/usr/include/postgresql/17/server -I/usr/include/libxml2 -c psycopg/connection_int.c -o build/temp.linux-x86_64-cpython-313/psycopg/connection_int.o -Wdeclaration-after-statement
+#10 143.0       psycopg/connection_int.c: In function ‘_conn_get_async_cursor’:
+#10 143.0       psycopg/connection_int.c:1050:5: warning: ‘PyWeakref_GetObject’ is deprecated [-Wdeprecated-declarations]
+#10 143.0        1050 |     if (!(py_curs = PyWeakref_GetObject(self->async_cursor))) {
+#10 143.0             |     ^~
+#10 143.0       In file included from /usr/local/include/python3.13/Python.h:114,
+#10 143.0                        from ./psycopg/psycopg.h:35,
+#10 143.0                        from psycopg/connection_int.c:28:
+#10 143.0       /usr/local/include/python3.13/weakrefobject.h:30:44: note: declared here
+#10 143.0          30 | Py_DEPRECATED(3.13) PyAPI_FUNC(PyObject *) PyWeakref_GetObject(PyObject *ref);
+#10 143.0             |                                            ^~~~~~~~~~~~~~~~~~~
+#10 143.0       gcc -fno-strict-overflow -Wsign-compare -DNDEBUG -g -O3 -Wall -fPIC "-DPSYCOPG_VERSION=2.9.9 (dt dec pq3 ext lo64)" -DPSYCOPG_DEBUG=1 -DPG_VERSION_NUM=170010 -DHAVE_LO64=1 -DPSYCOPG_DEBUG=1 -I/usr/local/include/python3.13 -I. -I/usr/include/postgresql -I/usr/include/postgresql/17/server -I/usr/include/libxml2 -c psycopg/connection_type.c -o build/temp.linux-x86_64-cpython-313/psycopg/connection_type.o -Wdeclaration-after-statement
+#10 143.0       gcc -fno-strict-overflow -Wsign-compare -DNDEBUG -g -O3 -Wall -fPIC "-DPSYCOPG_VERSION=2.9.9 (dt dec pq3 ext lo64)" -DPSYCOPG_DEBUG=1 -DPG_VERSION_NUM=170010 -DHAVE_LO64=1 -DPSYCOPG_DEBUG=1 -I/usr/local/include/python3.13 -I. -I/usr/include/postgresql -I/usr/include/postgresql/17/server -I/usr/include/libxml2 -c psycopg/conninfo_type.c -o build/temp.linux-x86_64-cpython-313/psycopg/conninfo_type.o -Wdeclaration-after-statement
+#10 143.0       gcc -fno-strict-overflow -Wsign-compare -DNDEBUG -g -O3 -Wall -fPIC "-DPSYCOPG_VERSION=2.9.9 (dt dec pq3 ext lo64)" -DPSYCOPG_DEBUG=1 -DPG_VERSION_NUM=170010 -DHAVE_LO64=1 -DPSYCOPG_DEBUG=1 -I/usr/local/include/python3.13 -I. -I/usr/include/postgresql -I/usr/include/postgresql/17/server -I/usr/include/libxml2 -c psycopg/cursor_int.c -o build/temp.linux-x86_64-cpython-313/psycopg/cursor_int.o -Wdeclaration-after-statement
+#10 143.0       gcc -fno-strict-overflow -Wsign-compare -DNDEBUG -g -O3 -Wall -fPIC "-DPSYCOPG_VERSION=2.9.9 (dt dec pq3 ext lo64)" -DPSYCOPG_DEBUG=1 -DPG_VERSION_NUM=170010 -DHAVE_LO64=1 -DPSYCOPG_DEBUG=1 -I/usr/local/include/python3.13 -I. -I/usr/include/postgresql -I/usr/include/postgresql/17/server -I/usr/include/libxml2 -c psycopg/cursor_type.c -o build/temp.linux-x86_64-cpython-313/psycopg/cursor_type.o -Wdeclaration-after-statement
+#10 143.0       psycopg/cursor_type.c: In function ‘curs_fetchone’:
+#10 143.0       psycopg/cursor_type.c:782:9: warning: ‘PyWeakref_GetObject’ is deprecated [-Wdeprecated-declarations]
+#10 143.0         782 |         && PyWeakref_GetObject(self->conn->async_cursor) == (PyObject*)self)
+#10 143.0             |         ^~
+#10 143.0       In file included from /usr/local/include/python3.13/Python.h:114,
+#10 143.0                        from ./psycopg/psycopg.h:35,
+#10 143.0                        from psycopg/cursor_type.c:28:
+#10 143.0       /usr/local/include/python3.13/weakrefobject.h:30:44: note: declared here
+#10 143.0          30 | Py_DEPRECATED(3.13) PyAPI_FUNC(PyObject *) PyWeakref_GetObject(PyObject *ref);
+#10 143.0             |                                            ^~~~~~~~~~~~~~~~~~~
+#10 143.0       psycopg/cursor_type.c: In function ‘curs_next_named’:
+#10 143.0       psycopg/cursor_type.c:829:9: warning: ‘PyWeakref_GetObject’ is deprecated [-Wdeprecated-declarations]
+#10 143.0         829 |         && PyWeakref_GetObject(self->conn->async_cursor) == (PyObject*)self)
+#10 143.0             |         ^~
+#10 143.0       /usr/local/include/python3.13/weakrefobject.h:30:44: note: declared here
+#10 143.0          30 | Py_DEPRECATED(3.13) PyAPI_FUNC(PyObject *) PyWeakref_GetObject(PyObject *ref);
+#10 143.0             |                                            ^~~~~~~~~~~~~~~~~~~
+#10 143.0       psycopg/cursor_type.c: In function ‘curs_fetchmany’:
+#10 143.0       psycopg/cursor_type.c:914:9: warning: ‘PyWeakref_GetObject’ is deprecated [-Wdeprecated-declarations]
+#10 143.0         914 |         && PyWeakref_GetObject(self->conn->async_cursor) == (PyObject*)self)
+#10 143.0             |         ^~
+#10 143.0       /usr/local/include/python3.13/weakrefobject.h:30:44: note: declared here
+#10 143.0          30 | Py_DEPRECATED(3.13) PyAPI_FUNC(PyObject *) PyWeakref_GetObject(PyObject *ref);
+#10 143.0             |                                            ^~~~~~~~~~~~~~~~~~~
+#10 143.0       psycopg/cursor_type.c: In function ‘curs_fetchall’:
+#10 143.0       psycopg/cursor_type.c:983:9: warning: ‘PyWeakref_GetObject’ is deprecated [-Wdeprecated-declarations]
+#10 143.0         983 |         && PyWeakref_GetObject(self->conn->async_cursor) == (PyObject*)self)
+#10 143.0             |         ^~
+#10 143.0       /usr/local/include/python3.13/weakrefobject.h:30:44: note: declared here
+#10 143.0          30 | Py_DEPRECATED(3.13) PyAPI_FUNC(PyObject *) PyWeakref_GetObject(PyObject *ref);
+#10 143.0             |                                            ^~~~~~~~~~~~~~~~~~~
+#10 143.0       gcc -fno-strict-overflow -Wsign-compare -DNDEBUG -g -O3 -Wall -fPIC "-DPSYCOPG_VERSION=2.9.9 (dt dec pq3 ext lo64)" -DPSYCOPG_DEBUG=1 -DPG_VERSION_NUM=170010 -DHAVE_LO64=1 -DPSYCOPG_DEBUG=1 -I/usr/local/include/python3.13 -I. -I/usr/include/postgresql -I/usr/include/postgresql/17/server -I/usr/include/libxml2 -c psycopg/diagnostics_type.c -o build/temp.linux-x86_64-cpython-313/psycopg/diagnostics_type.o -Wdeclaration-after-statement
+#10 143.0       gcc -fno-strict-overflow -Wsign-compare -DNDEBUG -g -O3 -Wall -fPIC "-DPSYCOPG_VERSION=2.9.9 (dt dec pq3 ext lo64)" -DPSYCOPG_DEBUG=1 -DPG_VERSION_NUM=170010 -DHAVE_LO64=1 -DPSYCOPG_DEBUG=1 -I/usr/local/include/python3.13 -I. -I/usr/include/postgresql -I/usr/include/postgresql/17/server -I/usr/include/libxml2 -c psycopg/error_type.c -o build/temp.linux-x86_64-cpython-313/psycopg/error_type.o -Wdeclaration-after-statement
+#10 143.0       gcc -fno-strict-overflow -Wsign-compare -DNDEBUG -g -O3 -Wall -fPIC "-DPSYCOPG_VERSION=2.9.9 (dt dec pq3 ext lo64)" -DPSYCOPG_DEBUG=1 -DPG_VERSION_NUM=170010 -DHAVE_LO64=1 -DPSYCOPG_DEBUG=1 -I/usr/local/include/python3.13 -I. -I/usr/include/postgresql -I/usr/include/postgresql/17/server -I/usr/include/libxml2 -c psycopg/green.c -o build/temp.linux-x86_64-cpython-313/psycopg/green.o -Wdeclaration-after-statement
+#10 143.0       gcc -fno-strict-overflow -Wsign-compare -DNDEBUG -g -O3 -Wall -fPIC "-DPSYCOPG_VERSION=2.9.9 (dt dec pq3 ext lo64)" -DPSYCOPG_DEBUG=1 -DPG_VERSION_NUM=170010 -DHAVE_LO64=1 -DPSYCOPG_DEBUG=1 -I/usr/local/include/python3.13 -I. -I/usr/include/postgresql -I/usr/include/postgresql/17/server -I/usr/include/libxml2 -c psycopg/libpq_support.c -o build/temp.linux-x86_64-cpython-313/psycopg/libpq_support.o -Wdeclaration-after-statement
+#10 143.0       gcc -fno-strict-overflow -Wsign-compare -DNDEBUG -g -O3 -Wall -fPIC "-DPSYCOPG_VERSION=2.9.9 (dt dec pq3 ext lo64)" -DPSYCOPG_DEBUG=1 -DPG_VERSION_NUM=170010 -DHAVE_LO64=1 -DPSYCOPG_DEBUG=1 -I/usr/local/include/python3.13 -I. -I/usr/include/postgresql -I/usr/include/postgresql/17/server -I/usr/include/libxml2 -c psycopg/lobject_int.c -o build/temp.linux-x86_64-cpython-313/psycopg/lobject_int.o -Wdeclaration-after-statement
+#10 143.0       gcc -fno-strict-overflow -Wsign-compare -DNDEBUG -g -O3 -Wall -fPIC "-DPSYCOPG_VERSION=2.9.9 (dt dec pq3 ext lo64)" -DPSYCOPG_DEBUG=1 -DPG_VERSION_NUM=170010 -DHAVE_LO64=1 -DPSYCOPG_DEBUG=1 -I/usr/local/include/python3.13 -I. -I/usr/include/postgresql -I/usr/include/postgresql/17/server -I/usr/include/libxml2 -c psycopg/lobject_type.c -o build/temp.linux-x86_64-cpython-313/psycopg/lobject_type.o -Wdeclaration-after-statement
+#10 143.0       gcc -fno-strict-overflow -Wsign-compare -DNDEBUG -g -O3 -Wall -fPIC "-DPSYCOPG_VERSION=2.9.9 (dt dec pq3 ext lo64)" -DPSYCOPG_DEBUG=1 -DPG_VERSION_NUM=170010 -DHAVE_LO64=1 -DPSYCOPG_DEBUG=1 -I/usr/local/include/python3.13 -I. -I/usr/include/postgresql -I/usr/include/postgresql/17/server -I/usr/include/libxml2 -c psycopg/microprotocols.c -o build/temp.linux-x86_64-cpython-313/psycopg/microprotocols.o -Wdeclaration-after-statement
+#10 143.0       gcc -fno-strict-overflow -Wsign-compare -DNDEBUG -g -O3 -Wall -fPIC "-DPSYCOPG_VERSION=2.9.9 (dt dec pq3 ext lo64)" -DPSYCOPG_DEBUG=1 -DPG_VERSION_NUM=170010 -DHAVE_LO64=1 -DPSYCOPG_DEBUG=1 -I/usr/local/include/python3.13 -I. -I/usr/include/postgresql -I/usr/include/postgresql/17/server -I/usr/include/libxml2 -c psycopg/microprotocols_proto.c -o build/temp.linux-x86_64-cpython-313/psycopg/microprotocols_proto.o -Wdeclaration-after-statement
+#10 143.0       gcc -fno-strict-overflow -Wsign-compare -DNDEBUG -g -O3 -Wall -fPIC "-DPSYCOPG_VERSION=2.9.9 (dt dec pq3 ext lo64)" -DPSYCOPG_DEBUG=1 -DPG_VERSION_NUM=170010 -DHAVE_LO64=1 -DPSYCOPG_DEBUG=1 -I/usr/local/include/python3.13 -I. -I/usr/include/postgresql -I/usr/include/postgresql/17/server -I/usr/include/libxml2 -c psycopg/notify_type.c -o build/temp.linux-x86_64-cpython-313/psycopg/notify_type.o -Wdeclaration-after-statement
+#10 143.0       gcc -fno-strict-overflow -Wsign-compare -DNDEBUG -g -O3 -Wall -fPIC "-DPSYCOPG_VERSION=2.9.9 (dt dec pq3 ext lo64)" -DPSYCOPG_DEBUG=1 -DPG_VERSION_NUM=170010 -DHAVE_LO64=1 -DPSYCOPG_DEBUG=1 -I/usr/local/include/python3.13 -I. -I/usr/include/postgresql -I/usr/include/postgresql/17/server -I/usr/include/libxml2 -c psycopg/pqpath.c -o build/temp.linux-x86_64-cpython-313/psycopg/pqpath.o -Wdeclaration-after-statement
+#10 143.0       gcc -fno-strict-overflow -Wsign-compare -DNDEBUG -g -O3 -Wall -fPIC "-DPSYCOPG_VERSION=2.9.9 (dt dec pq3 ext lo64)" -DPSYCOPG_DEBUG=1 -DPG_VERSION_NUM=170010 -DHAVE_LO64=1 -DPSYCOPG_DEBUG=1 -I/usr/local/include/python3.13 -I. -I/usr/include/postgresql -I/usr/include/postgresql/17/server -I/usr/include/libxml2 -c psycopg/psycopgmodule.c -o build/temp.linux-x86_64-cpython-313/psycopg/psycopgmodule.o -Wdeclaration-after-statement
+#10 143.0       gcc -fno-strict-overflow -Wsign-compare -DNDEBUG -g -O3 -Wall -fPIC "-DPSYCOPG_VERSION=2.9.9 (dt dec pq3 ext lo64)" -DPSYCOPG_DEBUG=1 -DPG_VERSION_NUM=170010 -DHAVE_LO64=1 -DPSYCOPG_DEBUG=1 -I/usr/local/include/python3.13 -I. -I/usr/include/postgresql -I/usr/include/postgresql/17/server -I/usr/include/libxml2 -c psycopg/replication_connection_type.c -o build/temp.linux-x86_64-cpython-313/psycopg/replication_connection_type.o -Wdeclaration-after-statement
+#10 143.0       gcc -fno-strict-overflow -Wsign-compare -DNDEBUG -g -O3 -Wall -fPIC "-DPSYCOPG_VERSION=2.9.9 (dt dec pq3 ext lo64)" -DPSYCOPG_DEBUG=1 -DPG_VERSION_NUM=170010 -DHAVE_LO64=1 -DPSYCOPG_DEBUG=1 -I/usr/local/include/python3.13 -I. -I/usr/include/postgresql -I/usr/include/postgresql/17/server -I/usr/include/libxml2 -c psycopg/replication_cursor_type.c -o build/temp.linux-x86_64-cpython-313/psycopg/replication_cursor_type.o -Wdeclaration-after-statement
+#10 143.0       gcc -fno-strict-overflow -Wsign-compare -DNDEBUG -g -O3 -Wall -fPIC "-DPSYCOPG_VERSION=2.9.9 (dt dec pq3 ext lo64)" -DPSYCOPG_DEBUG=1 -DPG_VERSION_NUM=170010 -DHAVE_LO64=1 -DPSYCOPG_DEBUG=1 -I/usr/local/include/python3.13 -I. -I/usr/include/postgresql -I/usr/include/postgresql/17/server -I/usr/include/libxml2 -c psycopg/replication_message_type.c -o build/temp.linux-x86_64-cpython-313/psycopg/replication_message_type.o -Wdeclaration-after-statement
+#10 143.0       gcc -fno-strict-overflow -Wsign-compare -DNDEBUG -g -O3 -Wall -fPIC "-DPSYCOPG_VERSION=2.9.9 (dt dec pq3 ext lo64)" -DPSYCOPG_DEBUG=1 -DPG_VERSION_NUM=170010 -DHAVE_LO64=1 -DPSYCOPG_DEBUG=1 -I/usr/local/include/python3.13 -I. -I/usr/include/postgresql -I/usr/include/postgresql/17/server -I/usr/include/libxml2 -c psycopg/solaris_support.c -o build/temp.linux-x86_64-cpython-313/psycopg/solaris_support.o -Wdeclaration-after-statement
+#10 143.0       gcc -fno-strict-overflow -Wsign-compare -DNDEBUG -g -O3 -Wall -fPIC "-DPSYCOPG_VERSION=2.9.9 (dt dec pq3 ext lo64)" -DPSYCOPG_DEBUG=1 -DPG_VERSION_NUM=170010 -DHAVE_LO64=1 -DPSYCOPG_DEBUG=1 -I/usr/local/include/python3.13 -I. -I/usr/include/postgresql -I/usr/include/postgresql/17/server -I/usr/include/libxml2 -c psycopg/typecast.c -o build/temp.linux-x86_64-cpython-313/psycopg/typecast.o -Wdeclaration-after-statement
+#10 143.0       In file included from ./psycopg/psycopg.h:38,
+#10 143.0                        from psycopg/typecast.c:28:
+#10 143.0       In function ‘typecast_array_scan’,
+#10 143.0           inlined from ‘typecast_GENERIC_ARRAY_cast’ at ./psycopg/typecast_array.c:275:9:
+#10 143.0       ./psycopg/config.h:58:25: warning: ‘%s’ directive argument is null [-Wformat-overflow=]
+#10 143.0          58 |         fprintf(stderr, "[%d] " fmt "\n", (int) getpid() , ## args)
+#10 143.0             |                         ^~~~~~~
+#10 143.0       ./psycopg/typecast_array.c:185:9: note: in expansion of macro ‘Dprintf’
+#10 143.0         185 |         Dprintf("typecast_array_scan: state = %d,"
+#10 143.0             |         ^~~~~~~
+#10 143.0       ./psycopg/config.h:58:25: warning: ‘%s’ directive argument is null [-Wformat-overflow=]
+#10 143.0          58 |         fprintf(stderr, "[%d] " fmt "\n", (int) getpid() , ## args)
+#10 143.0             |                         ^~~~~~~
+#10 143.0       ./psycopg/typecast_array.c:185:9: note: in expansion of macro ‘Dprintf’
+#10 143.0         185 |         Dprintf("typecast_array_scan: state = %d,"
+#10 143.0             |         ^~~~~~~
+#10 143.0       ./psycopg/config.h:58:25: warning: ‘%s’ directive argument is null [-Wformat-overflow=]
+#10 143.0          58 |         fprintf(stderr, "[%d] " fmt "\n", (int) getpid() , ## args)
+#10 143.0             |                         ^~~~~~~
+#10 143.0       ./psycopg/typecast_array.c:185:9: note: in expansion of macro ‘Dprintf’
+#10 143.0         185 |         Dprintf("typecast_array_scan: state = %d,"
+#10 143.0             |         ^~~~~~~
+#10 143.0       ./psycopg/config.h:58:25: warning: ‘%s’ directive argument is null [-Wformat-overflow=]
+#10 143.0          58 |         fprintf(stderr, "[%d] " fmt "\n", (int) getpid() , ## args)
+#10 143.0             |                         ^~~~~~~
+#10 143.0       ./psycopg/typecast_array.c:185:9: note: in expansion of macro ‘Dprintf’
+#10 143.0         185 |         Dprintf("typecast_array_scan: state = %d,"
+#10 143.0             |         ^~~~~~~
+#10 143.0       gcc -fno-strict-overflow -Wsign-compare -DNDEBUG -g -O3 -Wall -fPIC "-DPSYCOPG_VERSION=2.9.9 (dt dec pq3 ext lo64)" -DPSYCOPG_DEBUG=1 -DPG_VERSION_NUM=170010 -DHAVE_LO64=1 -DPSYCOPG_DEBUG=1 -I/usr/local/include/python3.13 -I. -I/usr/include/postgresql -I/usr/include/postgresql/17/server -I/usr/include/libxml2 -c psycopg/utils.c -o build/temp.linux-x86_64-cpython-313/psycopg/utils.o -Wdeclaration-after-statement
+#10 143.0       psycopg/utils.c: In function ‘psyco_is_main_interp’:
+#10 143.0       psycopg/utils.c:397:12: error: implicit declaration of function ‘_PyInterpreterState_Get’; did you mean ‘PyInterpreterState_Get’? [-Wimplicit-function-declaration]
+#10 143.0         397 |     return _PyInterpreterState_Get() == PyInterpreterState_Main();
+#10 143.0             |            ^~~~~~~~~~~~~~~~~~~~~~~
+#10 143.0             |            PyInterpreterState_Get
+#10 143.0       psycopg/utils.c:397:38: warning: comparison between pointer and integer
+#10 143.0         397 |     return _PyInterpreterState_Get() == PyInterpreterState_Main();
+#10 143.0             |                                      ^~
+#10 143.0       error: command '/usr/bin/gcc' failed with exit code 1
+#10 143.0       [end of output]
+#10 143.0   
+#10 143.0   note: This error originates from a subprocess, and is likely not a problem with pip.
+#10 143.0   ERROR: Failed building wheel for psycopg2-binary
+#10 143.0   Building wheel for sgmllib3k (pyproject.toml): started
+#10 143.3   Building wheel for sgmllib3k (pyproject.toml): finished with status 'done'
+#10 143.3   Created wheel for sgmllib3k: filename=sgmllib3k-1.0.0-py3-none-any.whl size=6089 sha256=60a29eab9fe194b7dbeae60807ef294d72db81ce4c63a4f8a5fd0cdc196ed350
+#10 143.3   Stored in directory: /tmp/pip-ephem-wheel-cache-6hk8chlf/wheels/3d/4d/ef/37cdccc18d6fd7e0dd7817dcdf9146d4d6789c32a227a28134
+#10 143.3 Successfully built sgmllib3k
+#10 143.3 Failed to build asyncpg psycopg2-binary
+#10 143.3 error: failed-wheel-build-for-install
+#10 143.3 
+#10 143.3 × Failed to build installable wheels for some pyproject.toml based projects
+#10 143.3 ╰─> asyncpg, psycopg2-binary
+#10 ERROR: process "/bin/sh -c pip install --no-cache-dir -r requirements.txt" did not complete successfully: exit code: 1
+------
+ > [backend 5/7] RUN pip install --no-cache-dir -r requirements.txt:
+143.0   Building wheel for sgmllib3k (pyproject.toml): started
+143.3   Building wheel for sgmllib3k (pyproject.toml): finished with status 'done'
+143.3   Created wheel for sgmllib3k: filename=sgmllib3k-1.0.0-py3-none-any.whl size=6089 sha256=60a29eab9fe194b7dbeae60807ef294d72db81ce4c63a4f8a5fd0cdc196ed350
+143.3   Stored in directory: /tmp/pip-ephem-wheel-cache-6hk8chlf/wheels/3d/4d/ef/37cdccc18d6fd7e0dd7817dcdf9146d4d6789c32a227a28134
+143.3 Successfully built sgmllib3k
+143.3 Failed to build asyncpg psycopg2-binary
+143.3 error: failed-wheel-build-for-install
+143.3 
+143.3 × Failed to build installable wheels for some pyproject.toml based projects
+143.3 ╰─> asyncpg, psycopg2-binary
+------
+Dockerfile:13
+
+--------------------
+
+  11 |     
+
+  12 |     COPY requirements.txt .
+
+  13 | >>> RUN pip install --no-cache-dir -r requirements.txt
+
+  14 |     
+
+  15 |     COPY . .
+
+--------------------
+
+target backend: failed to solve: process "/bin/sh -c pip install --no-cache-dir -r requirements.txt" did not complete successfully: exit code: 1
+

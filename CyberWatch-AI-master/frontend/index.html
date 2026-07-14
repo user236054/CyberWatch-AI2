@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CyberWatch AI — Veille cybersécurité</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===== En-tête ===== -->
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span class="brand-name">CyberWatch<span class="brand-ai">AI</span></span>
+    </div>
+
+    <div class="sync-status">
+      <span class="live-dot" id="liveDot"></span>
+      <span id="syncLabel">Dernière sync : —</span>
+    </div>
+
+    <button class="btn btn-primary" id="refreshBtn">
+      Lancer une collecte
+    </button>
+  </header>
+
+  <main class="layout">
+
+    <!-- ===== Stats ===== -->
+    <section class="stats-row" aria-label="Statistiques du jour">
+      <article class="stat-card">
+        <span class="stat-value" id="statArticles">—</span>
+        <span class="stat-label">Articles aujourd'hui</span>
+      </article>
+      <article class="stat-card">
+        <span class="stat-value" id="statVulns">—</span>
+        <span class="stat-label">Nouvelles vulnérabilités</span>
+      </article>
+      <article class="stat-card stat-card--critical">
+        <span class="stat-value" id="statCritical">—</span>
+        <span class="stat-label">Alertes critiques</span>
+      </article>
+      <article class="stat-card">
+        <span class="stat-value" id="statSources">—</span>
+        <span class="stat-label">Sources actives</span>
+      </article>
+    </section>
+
+    <!-- ===== Bande de sévérité (élément signature) ===== -->
+    <section class="pulse-panel" aria-label="Répartition des sévérités">
+      <div class="pulse-header">
+        <h2>Pouls de la menace</h2>
+        <span class="pulse-sub">Répartition des articles du jour par sévérité</span>
+      </div>
+      <div class="pulse-strip" id="pulseStrip">
+        <div class="pulse-segment" data-sev="critique" style="width:25%"></div>
+        <div class="pulse-segment" data-sev="eleve" style="width:25%"></div>
+        <div class="pulse-segment" data-sev="moyen" style="width:25%"></div>
+        <div class="pulse-segment" data-sev="faible" style="width:25%"></div>
+      </div>
+      <div class="pulse-legend" id="pulseLegend"></div>
+    </section>
+
+    <div class="columns">
+
+      <!-- ===== Flux d'articles ===== -->
+      <section class="feed-panel">
+        <div class="panel-header">
+          <h2>Flux d'articles</h2>
+        </div>
+
+        <form class="filters" id="filterForm">
+          <input type="search" id="fSearch" placeholder="Rechercher un titre, un mot-clé…" aria-label="Recherche">
+          <input type="text" id="fCve" placeholder="CVE-2025-…" aria-label="Filtrer par CVE">
+          <select id="fSeverity" aria-label="Filtrer par sévérité">
+            <option value="">Toutes sévérités</option>
+            <option value="critique">Critique</option>
+            <option value="eleve">Élevée</option>
+            <option value="moyen">Moyenne</option>
+            <option value="faible">Faible</option>
+          </select>
+          <select id="fCategory" aria-label="Filtrer par catégorie">
+            <option value="">Toutes catégories</option>
+          </select>
+          <button type="submit" class="btn btn-ghost">Filtrer</button>
+        </form>
+
+        <div class="article-list" id="articleList">
+          <p class="empty-state">Chargement des articles…</p>
+        </div>
+
+        <button class="btn btn-ghost btn-block" id="loadMoreBtn" hidden>Charger plus</button>
+      </section>
+
+      <!-- ===== Sources ===== -->
+      <aside class="sources-panel">
+        <div class="panel-header">
+          <h2>Sources surveillées</h2>
+        </div>
+
+        <form class="source-form" id="sourceForm">
+          <input type="text" id="sName" placeholder="Nom de la source" required>
+          <input type="url" id="sUrl" placeholder="https://flux-rss.example.com" required>
+          <button type="submit" class="btn btn-ghost btn-block">Ajouter une source</button>
+        </form>
+
+        <ul class="source-list" id="sourceList">
+          <li class="empty-state">Chargement des sources…</li>
+        </ul>
+      </aside>
+
+    </div>
+  </main>
+
+  <!-- ===== Panneau détail article ===== -->
+  <div class="detail-overlay" id="detailOverlay" hidden>
+    <div class="detail-panel" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+      <button class="detail-close" id="detailClose" aria-label="Fermer">✕</button>
+      <div id="detailContent"><!-- injecté en JS --></div>
+    </div>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="api.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
